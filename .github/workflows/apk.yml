@@ -13,10 +13,13 @@ jobs:
         run: |
           npm install --no-audit --no-fund
           npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 --no-audit --no-fund
-          mkdir -p vendor www
-          cp node_modules/three/build/three.min.js vendor/
-          cp node_modules/pako/dist/pako.min.js vendor/
-          cp -r index.html css js data vendor www/
+          mkdir -p www/vendor www/css www/js www/data
+          cp node_modules/three/build/three.min.js www/vendor/
+          cp node_modules/pako/dist/pako.min.js www/vendor/
+          cp index.html www/
+          cp styles.css www/css/
+          cp main.js ui-menu.js www/js/
+          cp world-map.js atlas-assets.js war-data.js www/data/
       - name: Crear proyecto Android
         run: |
           npx cap init "Mundo 4399km" com.nexusnk.mundo --web-dir www
